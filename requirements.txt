@@ -1,0 +1,33 @@
+# Core Web & API
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.20
+
+# Database & Caching
+sqlalchemy>=2.0.36
+psycopg[binary,pool]>=3.2.0
+redis>=5.2.0
+
+# Security & Auth
+PyJWT>=2.10.0
+bcrypt>=4.2.0
+
+# ML & Data Engineering
+numpy>=2.2.0
+pandas>=2.2.3
+scikit-learn>=1.6.0
+xgboost>=2.1.3
+joblib>=1.4.2
+opencv-python-headless>=4.11.0
+
+# Agentic AI & HTTP
+langgraph>=0.2.60
+langchain-core>=0.3.30
+anthropic>=0.40.0
+httpx>=0.28.0
+
+# Testing
+pytest>=8.3.0

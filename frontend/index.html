@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriConnect AI — Farmer-to-Market Direct Trading &amp; Live Bidding</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="/css/app.css" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-agri sticky-top shadow-sm">
+      <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+          <img src="/assets/favicon.svg" alt="AgriConnect" width="28" height="28" />
+          <span id="ui-brand">AgriConnect AI</span>
+        </a>
+        <div class="d-flex align-items-center gap-2 ms-auto flex-wrap">
+          <select id="global-lang" name="global_lang" aria-label="Language" class="form-select form-select-sm" style="width:auto;"></select>
+          <button id="btn-theme" type="button" class="btn btn-sm btn-outline-light">Dark Mode</button>
+          <button id="btn-notif" type="button" class="btn btn-sm btn-warning d-none position-relative">
+            Alerts <span id="notif-badge" class="badge bg-danger ms-1">0</span>
+          </button>
+          <span id="user-badge" class="badge bg-light text-dark d-none"></span>
+          <button id="btn-logout" type="button" class="btn btn-sm btn-outline-light d-none">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-3" id="top">
+      <div id="toast-box" class="alert alert-success d-none shadow-sm" role="status"></div>
+
+      <!-- AUTH VIEW -->
+      <section id="auth-section" class="row justify-content-center my-3">
+        <div class="col-lg-6 col-md-8">
+          <div class="card p-4 shadow-sm">
+            <h2 class="h4 text-success fw-bold mb-1" id="ui-login-title">Sign In or Register Free</h2>
+            <p class="text-muted small mb-3" id="ui-tagline">Farmers register free. No fees, no commission agents.</p>
+
+            <ul class="nav nav-pills mb-3" role="tablist">
+              <li class="nav-item"><button type="button" class="nav-link active" id="tab-otp-btn">OTP Demo Login</button></li>
+              <li class="nav-item"><button type="button" class="nav-link" id="tab-pw-btn">Password Login</button></li>
+              <li class="nav-item"><button type="button" class="nav-link" id="tab-reg-btn">Free Registration</button></li>
+            </ul>
+
+            <!-- OTP Login Form -->
+            <form id="form-otp" class="vstack gap-2">
+              <label class="form-label mb-0" for="otp-phone">Mobile Number</label>
+              <input id="otp-phone" name="otp_phone" class="form-control" inputmode="numeric" maxlength="10" placeholder="9876500001" required />
+              <div id="otp-step2" class="d-none vstack gap-2">
+                <div id="otp-demo-banner" class="alert alert-info py-2 mb-0 small"></div>
+                <label class="form-label mb-0" for="otp-code">Enter 6-Digit OTP</label>
+                <input id="otp-code" name="otp_code" class="form-control" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" />
+              </div>
+              <div class="d-flex gap-2 mt-2">
+                <button type="button" id="btn-request-otp" class="btn btn-outline-success">Get Dynamic OTP</button>
+                <button type="submit" id="btn-verify-otp" class="btn btn-success d-none">Verify &amp; Login</button>
+              </div>
+            </form>
+
+            <!-- Password Login Form -->
+            <form id="form-pw" class="vstack gap-2 d-none">
+              <label class="form-label mb-0" for="pw-phone">Mobile Number</label>
+              <input id="pw-phone" name="pw_phone" class="form-control" placeholder="9876500001" required />
+              <label class="form-label mb-0" for="pw-pass">Password</label>
+              <input id="pw-pass" name="pw_pass" type="password" class="form-control" placeholder="AgriConnect@2026" required />
+              <button type="submit" class="btn btn-success mt-2">Login with Password</button>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="form-reg" class="vstack gap-2 d-none">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-name">Full Name</label>
+                  <input id="reg-name" name="reg_name" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-phone">Mobile Number</label>
+                  <input id="reg-phone" name="reg_phone" class="form-control" inputmode="numeric" maxlength="10" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-role">Account Role</label>
+                  <select id="reg-role" name="reg_role" class="form-select">
+                    <option value="farmer">Farmer (Free)</option>
+                    <option value="buyer">Buyer / Wholesaler</option>
+                    <option value="equipment_seller">Agricultural Equipment Seller</option>
+                    <option value="company_partner">Company Partner</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-pass">Password</label>
+                  <input id="reg-pass" name="reg_pass" type="password" class="form-control" minlength="6" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-district">District / City</label>
+                  <input id="reg-district" name="reg_district" class="form-control" placeholder="Shivamogga" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label mb-0" for="reg-email">Email (Optional)</label>
+                  <input id="reg-email" name="reg_email" type="email" class="form-control" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success mt-2">Create Free Account</button>
+            </form>
+
+            <div id="auth-error" class="alert alert-danger mt-3 d-none" role="alert"></div>
+            <hr />
+            <div class="small text-muted">
+              <strong>Demo Accounts (OTP: Dynamic per request | Password: <code>AgriConnect@2026</code>):</strong><br />
+              Farmer: <code>9876500001</code> · Buyers: <code>9876500101</code> / <code>9876500102</code> ·
+              Seller: <code>9876500201</code> · Admin: <code>9000000000</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN APP SHELL -->
+      <section id="app-section" class="d-none">
+        <ul class="nav nav-pills gap-1 mb-3 flex-wrap" id="main-tabs">
+          <li class="nav-item" data-roles="farmer,admin"><button type="button" class="nav-link" data-panel="panel-farmer" id="nav-farmer">Farmer Hub</button></li>
+          <li class="nav-item" data-roles="farmer,buyer,equipment_seller,company_partner,admin"><button type="button" class="nav-link" data-panel="panel-market" id="nav-market">Marketplace &amp; Bidding</button></li>
+          <li class="nav-item" data-roles="buyer,admin"><button type="button" class="nav-link" data-panel="panel-wallet" id="nav-wallet">Buyer Wallet</button></li>
+          <li class="nav-item" data-roles="farmer,buyer,equipment_seller,company_partner,admin"><button type="button" class="nav-link" data-panel="panel-insights" id="nav-insights">AI Market Intelligence</button></li>
+          <li class="nav-item" data-roles="farmer,buyer,equipment_seller,company_partner,admin"><button type="button" class="nav-link" data-panel="panel-assistant" id="nav-assistant">AI &amp; Voice Assistant</button></li>
+          <li class="nav-item" data-roles="farmer,buyer,equipment_seller,company_partner,admin"><button type="button" class="nav-link" data-panel="panel-rewards" id="nav-rewards">Rewards &amp; Equipment</button></li>
+          <li class="nav-item" data-roles="admin"><button type="button" class="nav-link" data-panel="panel-admin" id="nav-admin">Admin Console</button></li>
+        </ul>
+
+        <!-- Notifications Drawer -->
+        <div id="notif-drawer" class="card p-3 mb-3 d-none">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0 fw-bold">Notifications</h3>
+            <button type="button" id="btn-read-notifs" class="btn btn-sm btn-outline-secondary">Mark all read</button>
+          </div>
+          <div id="notif-list" class="vstack gap-2 small"></div>
+        </div>
+
+        <!-- FARMER HUB -->
+        <div id="panel-farmer" class="app-panel d-none">
+          <div class="row g-3 mb-3" id="farmer-kpis"></div>
+          <div class="row g-3">
+            <div class="col-lg-5">
+              <div class="card p-3 mb-3">
+                <h3 class="h6 fw-bold text-success mb-2" id="ui-add-crop">Add Crop Listing</h3>
+                <form id="form-new-listing" class="vstack gap-2">
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-crop">Crop</label>
+                      <input id="list-crop" name="crop_name" class="form-control form-control-sm" value="Tomato" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-variety">Variety</label>
+                      <input id="list-variety" name="crop_variety" class="form-control form-control-sm" placeholder="Nandi Hybrid" />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label mb-0 small" for="list-qty">Quantity</label>
+                      <input id="list-qty" name="quantity" type="number" min="1" step="any" class="form-control form-control-sm" value="500" required />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label mb-0 small" for="list-unit">Unit</label>
+                      <select id="list-unit" name="unit" class="form-select form-select-sm"><option value="kg">kg</option><option value="quintal">quintal</option><option value="ton">ton</option></select>
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label mb-0 small" for="list-grade">Quality</label>
+                      <select id="list-grade" name="quality_grade" class="form-select form-select-sm"><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-min">Min Price (₹)</label>
+                      <input id="list-min" name="min_acceptable_price" type="number" min="1" step="0.5" class="form-control form-control-sm" value="25" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-exp">Expected Price (₹)</label>
+                      <input id="list-exp" name="expected_price" type="number" min="1" step="0.5" class="form-control form-control-sm" value="32" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-date">Harvest Date</label>
+                      <input id="list-date" name="harvest_date" type="date" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label mb-0 small" for="list-loc">Location</label>
+                      <input id="list-loc" name="location" class="form-control form-control-sm" value="Shivamogga, Karnataka" required />
+                    </div>
+                  </div>
+                  <label class="form-label mb-0 small" for="list-photos">Crop Photographs (Optional, max 5MB)</label>
+                  <input id="list-photos" name="photos" type="file" accept="image/*" multiple class="form-control form-control-sm" />
+                  <label class="form-label mb-0 small" for="list-desc">Notes</label>
+                  <textarea id="list-desc" name="description" rows="2" class="form-control form-control-sm"></textarea>
+                  <button type="submit" class="btn btn-success btn-sm mt-1">Publish Crop Listing (+10 pts)</button>
+                </form>
+              </div>
+              <div class="card p-3">
+                <h3 class="h6 fw-bold mb-2">Profile Completion</h3>
+                <form id="form-farmer-profile" class="vstack gap-2">
+                  <div class="row g-2">
+                    <div class="col-6"><label class="form-label mb-0 small" for="fp-village">Village</label><input id="fp-village" name="village" class="form-control form-control-sm" /></div>
+                    <div class="col-6"><label class="form-label mb-0 small" for="fp-district">District</label><input id="fp-district" name="district" class="form-control form-control-sm" /></div>
+                    <div class="col-6"><label class="form-label mb-0 small" for="fp-pin">PIN Code</label><input id="fp-pin" name="pin_code" class="form-control form-control-sm" /></div>
+                    <div class="col-6"><label class="form-label mb-0 small" for="fp-land">Land (Acres)</label><input id="fp-land" name="land_area_acres" type="number" step="0.1" class="form-control form-control-sm" /></div>
+                  </div>
+                  <label class="form-label mb-0 small" for="fp-crops">Primary Crops</label>
+                  <input id="fp-crops" name="primary_crops" class="form-control form-control-sm" placeholder="Tomato, Rice, Onion" />
+                  <button type="submit" class="btn btn-outline-success btn-sm">Save Profile</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card p-3 mb-3">
+                <h3 class="h6 fw-bold mb-2">My Listings &amp; Live Competitive Bids</h3>
+                <div id="farmer-listings" class="vstack gap-3"></div>
+              </div>
+              <div class="card p-3">
+                <h3 class="h6 fw-bold mb-2">Completed Direct Sales</h3>
+                <div id="farmer-transactions" class="table-responsive"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKETPLACE & LIVE BIDDING -->
+        <div id="panel-market" class="app-panel d-none">
+          <div class="card p-3 mb-3">
+            <form id="form-market-filter" class="row g-2 align-items-end">
+              <div class="col-md-3"><label class="form-label mb-0 small" for="flt-crop">Crop</label><input id="flt-crop" name="flt_crop" class="form-control form-control-sm" placeholder="e.g. Tomato" /></div>
+              <div class="col-md-3"><label class="form-label mb-0 small" for="flt-loc">Location</label><input id="flt-loc" name="flt_loc" class="form-control form-control-sm" placeholder="e.g. Karnataka" /></div>
+              <div class="col-md-2"><label class="form-label mb-0 small" for="flt-qual">Quality</label><select id="flt-qual" name="flt_qual" class="form-select form-select-sm"><option value="">All</option><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select></div>
+              <div class="col-md-2"><label class="form-label mb-0 small" for="flt-sort">Sort</label><select id="flt-sort" name="flt_sort" class="form-select form-select-sm"><option value="newest">Newest</option><option value="price_asc">Min Price Low-High</option><option value="qty_desc">Quantity High-Low</option></select></div>
+              <div class="col-md-2"><button type="submit" class="btn btn-success btn-sm w-100">Filter Lots</button></div>
+            </form>
+          </div>
+          <div id="market-grid" class="row g-3 mb-3"></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">My Active &amp; Past Bids</h3><div id="buyer-bids-table" class="table-responsive"></div></div></div>
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">My Direct Purchases</h3><div id="buyer-tx-table" class="table-responsive"></div></div></div>
+          </div>
+        </div>
+
+        <!-- BUYER PREPAID WALLET -->
+        <div id="panel-wallet" class="app-panel d-none">
+          <div class="alert alert-warning small">Sandbox Wallet: Funds added here are simulated demonstration credits, not real currency.</div>
+          <div class="row g-3 mb-3" id="wallet-kpis"></div>
+          <div class="card p-3 mb-3">
+            <h3 class="h6 fw-bold">Add Funds (Sandbox Payment Verification)</h3>
+            <div class="d-flex gap-2 flex-wrap mb-2">
+              <button type="button" class="btn btn-outline-success btn-sm quick-topup" data-amt="5000">+ ₹5,000</button>
+              <button type="button" class="btn btn-outline-success btn-sm quick-topup" data-amt="10000">+ ₹10,000</button>
+              <button type="button" class="btn btn-outline-success btn-sm quick-topup" data-amt="25000">+ ₹25,000</button>
+            </div>
+            <form id="form-topup" class="row g-2 align-items-end">
+              <div class="col-md-4"><label class="form-label mb-0 small" for="topup-amt">Custom Amount (₹)</label><input id="topup-amt" name="topup_amt" type="number" min="100" step="100" class="form-control form-control-sm" required /></div>
+              <div class="col-md-3"><button type="submit" class="btn btn-success btn-sm">Add Sandbox Funds</button></div>
+            </form>
+          </div>
+          <div class="card p-3"><h3 class="h6 fw-bold">Immutable Wallet Ledger</h3><div id="wallet-ledger" class="table-responsive"></div></div>
+        </div>
+
+        <!-- AI MARKET INTELLIGENCE -->
+        <div id="panel-insights" class="app-panel d-none">
+          <div class="card p-3 mb-3">
+            <div class="row g-2 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label mb-0 small" for="intel-crop">Select Crop</label>
+                <select id="intel-crop" name="intel_crop" class="form-select form-select-sm"></select>
+              </div>
+              <div class="col-md-8 small" id="intel-banner"></div>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-lg-7">
+              <div class="card p-3 h-100">
+                <h3 class="h6 fw-bold">Historical Price &amp; 14-Day ML Forecast</h3>
+                <canvas id="price-chart" height="160"></canvas>
+                <p id="intel-confidence" class="small text-muted mt-2 mb-0"></p>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card p-3 h-100">
+                <h3 class="h6 fw-bold">Model Evaluation (MAE / RMSE / R²)</h3>
+                <div id="model-metrics-table" class="table-responsive mb-2"></div>
+                <h4 class="h6 fw-bold mt-2">Recommended Markets (Distance + Price)</h4>
+                <div id="market-rank-table" class="table-responsive" style="max-height:190px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card p-3 mb-3">
+            <h3 class="h6 fw-bold mb-2">APMC Mandi Map (OpenStreetMap / Leaflet.js)</h3>
+            <div id="mandi-map"></div>
+          </div>
+        </div>
+
+        <!-- AGENTIC AI & VOICE ASSISTANT -->
+        <div id="panel-assistant" class="app-panel d-none">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div class="card p-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <h3 class="h6 fw-bold mb-0">AgriConnect 7-Agent Multilingual Assistant</h3>
+                  <span id="voice-status-badge" class="badge bg-secondary">Voice Ready</span>
+                </div>
+                <div id="chat-log" class="chat-box mb-2"></div>
+                <form id="form-chat" class="d-flex gap-2 flex-wrap">
+                  <input id="chat-input" name="chat_input" class="form-control" style="flex:1;min-width:220px;" placeholder="Ask about prices, bids, rewards, or equipment..." required />
+                  <button type="button" id="btn-mic" class="btn btn-warning">🎤 Speak</button>
+                  <button type="button" id="btn-retry-voice" class="btn btn-outline-secondary">Retry Voice</button>
+                  <button type="submit" class="btn btn-success">Send</button>
+                </form>
+                <div class="d-flex align-items-center gap-3 mt-2 small">
+                  <div class="form-check">
+                    <input id="chk-tts" name="chk_tts" type="checkbox" class="form-check-input" checked />
+                    <label class="form-check-label" for="chk-tts">Read AI response aloud (TTS)</label>
+                  </div>
+                  <button type="button" id="btn-replay-tts" class="btn btn-sm btn-link p-0">Replay Audio</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card p-3 mb-3">
+                <h4 class="h6 fw-bold">22-Language Speech Support Matrix</h4>
+                <div id="voice-matrix" class="small" style="max-height:200px;overflow-y:auto;"></div>
+              </div>
+              <div class="card p-3">
+                <h4 class="h6 fw-bold">LangGraph Agent Execution Trace</h4>
+                <div id="agent-trace" class="small vstack gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REWARDS & EQUIPMENT MARKETPLACE -->
+        <div id="panel-rewards" class="app-panel d-none">
+          <div class="alert alert-info small mb-3" id="rewards-disclaimer">Reward points are platform loyalty credits for agricultural input discounts, not cash or loans.</div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4"><div class="card p-3 kpi-card"><span class="small text-muted">Available Loyalty Points</span><strong class="fs-4" id="rw-points">0</strong></div></div>
+            <div class="col-md-8"><div class="card p-3"><label class="form-label mb-1 small" for="eq-cat-filter">Filter Equipment Category</label><select id="eq-cat-filter" name="eq_cat_filter" class="form-select form-select-sm"><option value="">All 8 Categories</option></select></div></div>
+          </div>
+          <div id="equipment-grid" class="row g-3 mb-3"></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">My Equipment Orders</h3><div id="eq-orders-list" class="table-responsive"></div></div></div>
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">Loyalty Points Ledger</h3><div id="rw-history-list" class="table-responsive"></div></div></div>
+          </div>
+        </div>
+
+        <!-- ADMIN CONSOLE -->
+        <div id="panel-admin" class="app-panel d-none">
+          <div class="row g-3 mb-3" id="admin-kpis"></div>
+          <div class="row g-3">
+            <div class="col-lg-7"><div class="card p-3 mb-3"><h3 class="h6 fw-bold">User Verification &amp; Account Control</h3><div id="admin-users-table" class="table-responsive"></div></div></div>
+            <div class="col-lg-5"><div class="card p-3 mb-3"><h3 class="h6 fw-bold">Transactions &amp; Refunds</h3><div id="admin-tx-table" class="table-responsive"></div></div></div>
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">Audit Logs</h3><div id="admin-audit-table" class="table-responsive"></div></div></div>
+            <div class="col-lg-6"><div class="card p-3"><h3 class="h6 fw-bold">Agent Execution Logs</h3><div id="admin-agent-table" class="table-responsive"></div></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

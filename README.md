@@ -72,3 +72,4 @@ docker compose up --build -d
 - Reward points are platform loyalty credits for equipment/input discounts, never cash or loans.
 - Buyer prepaid wallet uses sandbox simulated funds (`is_simulated = true`) for academic demonstration.
 # AgriConnect-AI
+# AgriConnect-AI

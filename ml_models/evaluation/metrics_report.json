@@ -1,0 +1,177 @@
+{
+  "Tomato": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.24,
+        "rmse": 0.244,
+        "r2": 0.86
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.575,
+        "rmse": 0.707,
+        "r2": -0.175
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.789,
+        "rmse": 1.013,
+        "r2": -1.411
+      }
+    ],
+    "forecast_change_pct": -0.2,
+    "best_market": "Shivamogga APMC"
+  },
+  "Onion": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.287,
+        "rmse": 0.292,
+        "r2": 0.73
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.509,
+        "rmse": 0.616,
+        "r2": -0.202
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.72,
+        "rmse": 0.91,
+        "r2": -1.619
+      }
+    ],
+    "forecast_change_pct": 1.5,
+    "best_market": "Shivamogga APMC"
+  },
+  "Rice": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.312,
+        "rmse": 0.319,
+        "r2": 0.221
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.338,
+        "rmse": 0.411,
+        "r2": -0.291
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.464,
+        "rmse": 0.586,
+        "r2": -1.63
+      }
+    ],
+    "forecast_change_pct": 1.5,
+    "best_market": "Shivamogga APMC"
+  },
+  "Wheat": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.29,
+        "rmse": 0.297,
+        "r2": -0.119
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.258,
+        "rmse": 0.314,
+        "r2": -0.244
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.359,
+        "rmse": 0.454,
+        "r2": -1.61
+      }
+    ],
+    "forecast_change_pct": 2.0,
+    "best_market": "Shivamogga APMC"
+  },
+  "Cotton": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.261,
+        "rmse": 0.266,
+        "r2": 0.829
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.57,
+        "rmse": 0.69,
+        "r2": -0.153
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.823,
+        "rmse": 1.04,
+        "r2": -1.622
+      }
+    ],
+    "forecast_change_pct": 0.1,
+    "best_market": "Bengaluru Yeshwanthpur APMC"
+  },
+  "Maize": {
+    "winning_model": "RandomForestRegressor",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.286,
+        "rmse": 0.293,
+        "r2": -1.867
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 0.144,
+        "rmse": 0.175,
+        "r2": -0.023
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 0.174,
+        "rmse": 0.228,
+        "r2": -0.734
+      }
+    ],
+    "forecast_change_pct": 0.1,
+    "best_market": "Shivamogga APMC"
+  },
+  "Chilli": {
+    "winning_model": "Ridge Baseline",
+    "comparison": [
+      {
+        "model": "Ridge Baseline",
+        "mae": 0.04,
+        "rmse": 0.051,
+        "r2": 0.999
+      },
+      {
+        "model": "RandomForestRegressor",
+        "mae": 1.587,
+        "rmse": 1.917,
+        "r2": -0.323
+      },
+      {
+        "model": "XGBRegressor",
+        "mae": 2.233,
+        "rmse": 2.786,
+        "r2": -1.794
+      }
+    ],
+    "forecast_change_pct": -8.5,
+    "best_market": "Bengaluru Yeshwanthpur APMC"
+  }
+}

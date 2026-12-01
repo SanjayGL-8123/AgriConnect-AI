@@ -1,0 +1,11 @@
+crop_name,category_name,market_name,state,price_per_kg,demand_index,price_date,source_name
+Tomato,Vegetables,Kolar Tomato Mandi,Karnataka,24.50,112.0,2026-11-15,Agmarknet Sample CSV
+Tomato,Vegetables,Bengaluru Yeshwanthpur APMC,Karnataka,28.10,120.5,2026-11-15,Agmarknet Sample CSV
+Tomato,Vegetables,Shivamogga APMC,Karnataka,26.00,105.0,2026-11-15,Agmarknet Sample CSV
+Onion,Vegetables,Lasalgaon Onion Mandi,Maharashtra,31.20,125.0,2026-11-15,Agmarknet Sample CSV
+Onion,Vegetables,Hubballi Amargol APMC,Karnataka,33.40,110.0,2026-11-15,Agmarknet Sample CSV
+Rice,Rice,Davangere APMC,Karnataka,49.50,115.0,2026-11-15,eNAM Sample CSV
+Rice,Rice,Shivamogga APMC,Karnataka,48.20,108.0,2026-11-15,eNAM Sample CSV
+Wheat,Wheat,Azadpur Mandi,Delhi,31.00,118.0,2026-11-15,data.gov.in Sample CSV
+Cotton,Cotton,Hubballi Amargol APMC,Karnataka,71.50,114.0,2026-11-15,Agmarknet Sample CSV
+Chilli,Spices,Guntur Chilli Yard,Andhra Pradesh,152.00,122.0,2026-11-15,eNAM Sample CSV

@@ -1,0 +1,111 @@
+:root {
+  --agri-green: #166534;
+  --agri-green-light: #22c55e;
+  --agri-gold: #ca8a04;
+  --agri-bg: #f6faf7;
+  --agri-card: #ffffff;
+  --agri-text: #111827;
+  --agri-muted: #4b5563;
+  --agri-border: #dce7df;
+}
+
+body.dark-theme {
+  --agri-bg: #0f172a;
+  --agri-card: #1e293b;
+  --agri-text: #f1f5f9;
+  --agri-muted: #94a3b8;
+  --agri-border: #334155;
+}
+
+body {
+  background-color: var(--agri-bg);
+  color: var(--agri-text);
+  font-family: 'Noto Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-agri {
+  background: linear-gradient(135deg, #14532d 0%, #166534 65%, #15803d 100%);
+}
+
+.card, .modal-content {
+  background-color: var(--agri-card);
+  color: var(--agri-text);
+  border: 1px solid var(--agri-border);
+  border-radius: 14px;
+}
+
+.kpi-card {
+  border-left: 4px solid var(--agri-green-light);
+}
+
+.ticker-box {
+  background: rgba(22, 101, 52, 0.08);
+  border: 1px solid var(--agri-border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.chat-box {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 10px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background-color: #166534;
+  color: #ffffff;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background-color: var(--agri-card);
+  border: 1px solid var(--agri-border);
+}
+
+#mandi-map {
+  height: 320px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--agri-border);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--agri-green);
+}
+
+.crop-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--agri-border);
+}
+
+.dark-theme .table {
+  color: var(--agri-text);
+}
+
+.dark-theme .form-control,
+.dark-theme .form-select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dark-theme .text-muted {
+  color: var(--agri-muted) !important;
+}
